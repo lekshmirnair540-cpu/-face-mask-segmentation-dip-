@@ -1,0 +1,23 @@
+==============================================================
+          FACE MASK SEGMENTATION - FINAL RESULTS
+==============================================================
+Dataset: 222 original images, 222 ground-truth masks
+         222 matched image-mask pairs
+Image size used for all methods: 256 x 256
+
+Metric                   Otsu           HSV            GrabCut
+--------------------------------------------------------------
+IoU                      0.0396         0.0107         0.0747
+Dice Coefficient         0.0704         0.0182         0.1251
+Pixel Accuracy           0.4645         0.7277         0.7643
+==============================================================
+
+Notes:
+- Otsu threshold example value on a sample image: 117.0
+- Canny edge detection thresholds: low=50, high=150
+- Morphological kernel size (opening/closing): 5 x 5
+- GrabCut: rectangle-initialized, 5 iterations, foreground rectangle
+  covers the central ~90% of the image (5% margin on each side)
+
+Ranking (by IoU / Dice): GrabCut > Otsu > HSV
+Ranking (by Pixel Accuracy): GrabCut > HSV > Otsu
